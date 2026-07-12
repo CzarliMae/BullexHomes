@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -12,8 +13,8 @@ if (session_status() === PHP_SESSION_NONE) {
     <div class="container">
 
         <!-- Mobile Logo -->
-        <a class="navbar-brand mobile-logo" href="/BullexHomes/index.php">
-            <img src="/BullexHomes/images/logo/logosmall.png"
+        <a class="navbar-brand mobile-logo" href="<?= BASE_URL ?>/index.php">
+            <img src="<?= BASE_URL ?>/images/logo/logosmall.png"
                  class="logo"
                  alt="Bullex Homes">
         </a>
@@ -39,65 +40,65 @@ if (session_status() === PHP_SESSION_NONE) {
                 <?php if(!isset($_SESSION['user_id'])): ?>
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="/BullexHomes/index.php">Home</a>
+                        <a class="nav-link active" href="<?= BASE_URL ?>/index.php">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/buyer/products.php">Products</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/buyer/products.php">Products</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/buyer/about.php">About</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/buyer/about.php">About</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/buyer/contact.php">Contact</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/buyer/contact.php">Contact</a>
                     </li>
 
                 <?php elseif($_SESSION['role']=="buyer"): ?>
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="/BullexHomes/index.php">Home</a>
+                        <a class="nav-link active" href="<?= BASE_URL ?>/index.php">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/buyer/products.php">Products</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/buyer/products.php">Products</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/buyer/cart.php">
+                        <a class="nav-link" href="<?= BASE_URL ?>/buyer/cart.php">
                             <i class="fa-solid fa-cart-shopping"></i> Cart
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/buyer/orders.php">Orders</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/buyer/orders.php">Orders</a>
                     </li>
 
                 <?php else: ?>
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="/BullexHomes/admin/dashboard.php">Dashboard</a>
+                        <a class="nav-link active" href="<?= BASE_URL ?>/admin/dashboard.php">Dashboard</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/admin/products.php">Products</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/admin/products.php">Products</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/admin/users.php">Users</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/admin/users.php">Users</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/admin/orders.php">Orders</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/admin/orders.php">Orders</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/admin/inventory.php">Inventory</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/admin/inventory.php">Inventory</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/BullexHomes/admin/audit.php">Audit Logs</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>/admin/audit.php">Audit Logs</a>
                     </li>
 
                 <?php endif; ?>
@@ -112,12 +113,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <?php if(!isset($_SESSION['user_id'])): ?>
 
-                    <a href="/BullexHomes/login.php"
+                    <a href="<?= BASE_URL ?>/login.php"
                        class="btn btn-login me-2">
                         Login
                     </a>
 
-                    <a href="/BullexHomes/register.php"
+                    <a href="<?= BASE_URL ?>/register.php"
                        class="btn btn-gold">
                         Register
                     </a>
@@ -128,7 +129,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         Hi, <?= htmlspecialchars($_SESSION['fullname']); ?>
                     </span>
 
-                    <a href="/BullexHomes/logout.php"
+                    <a href="<?= BASE_URL ?>/logout.php"
                        class="btn btn-danger">
                         Logout
                     </a>
