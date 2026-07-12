@@ -156,7 +156,7 @@ body{
 
     background:
     linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
-    url('/BullexHomes/images/hero/hero1.png')
+    url('../images/hero/hero1.png')
     center/cover no-repeat;
 }
 
@@ -271,4 +271,160 @@ body{
 
 .rounded-xl{
     border-radius:20px;
+}
+
+/* ==========================================
+   PRODUCT CATEGORIES
+========================================== */
+
+.products-page{
+    min-height:calc(100vh - 80px);
+}
+
+.products-heading{
+    max-width:620px;
+    margin:0 auto;
+}
+
+.products-heading h1{
+    font-size:40px;
+    font-weight:700;
+}
+
+.products-heading p:last-child{
+    color:#666;
+}
+
+.category-grid,
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:24px;
+}
+
+.category-tile{
+    position:relative;
+    display:block;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    border:3px solid transparent;
+    border-radius:6px;
+    background:#222;
+    color:#fff;
+    box-shadow:0 8px 22px rgba(0,0,0,.12);
+}
+
+.category-tile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .3s ease, opacity .3s ease;
+}
+
+.category-overlay{
+    position:absolute;
+    inset:auto 0 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    padding:42px 20px 18px;
+    background:linear-gradient(transparent, rgba(0,0,0,.86));
+}
+
+.category-overlay strong{
+    font-size:20px;
+}
+
+.category-overlay small{
+    white-space:nowrap;
+    color:#eee;
+}
+
+.category-tile:hover img,
+.category-tile:focus-visible img{
+    transform:scale(1.06);
+    opacity:.78;
+}
+
+.category-tile:hover,
+.category-tile:focus-visible,
+.category-tile.is-selected{
+    border-color:#C89B3C;
+    color:#fff;
+    outline:none;
+}
+
+.category-products{
+    background:#fff;
+    scroll-margin-top:80px;
+}
+
+.category-products h2{
+    font-size:34px;
+    font-weight:700;
+}
+
+.product-card{
+    overflow:hidden;
+    border:1px solid #ddd;
+    border-radius:6px;
+    background:#fff;
+}
+
+.product-card > img{
+    width:100%;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+}
+
+.product-card-body{
+    padding:20px;
+}
+
+.product-card h3{
+    font-size:21px;
+    font-weight:700;
+}
+
+.product-card p{
+    min-height:48px;
+    color:#666;
+}
+
+.product-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding-top:16px;
+    border-top:1px solid #eee;
+}
+
+.product-meta strong{
+    color:#9b7021;
+    font-size:20px;
+}
+
+.product-meta span{
+    color:#666;
+    font-size:14px;
+}
+
+@media(max-width:991px){
+    .category-grid,
+    .product-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:575px){
+    .products-heading h1{
+        font-size:32px;
+    }
+
+    .category-grid,
+    .product-grid{
+        grid-template-columns:1fr;
+    }
 }
